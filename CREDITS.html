@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CATSEYE — Credits</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      max-width: 50rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+      background: #14161b; color: #e6e8ee;
+      font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    h1 { font-size: 2.5rem; letter-spacing: .08em; margin: 0 0 .15rem; }
+    h1 + p { color: #9aa0ac; margin-top: 0; }
+    h2 { margin-top: 2.5rem; padding-bottom: .3rem; border-bottom: 1px solid #2b2f39; color: #f6b73a; }
+    a { color: #f6b73a; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #21252e; color: #ffd98a; padding: 2px 6px; border-radius: 4px;
+           font: .9em "Consolas", ui-monospace, monospace; }
+    hr { border: none; border-top: 1px solid #2b2f39; margin: 2.25rem 0; }
+    ul { padding-left: 1.4rem; }
+    li { margin: .35rem 0; }
+    b { color: #f2f4f8; }
+    p { color: #cdd2db; }
+  </style>
+</head>
+<body>
+
+<h1>CATSEYE</h1>
+<p><b>Credits &amp; acknowledgements</b> &mdash; a from-scratch level editor for Super Mario 3D World + Bowser's Fury.</p>
+<p><a href="TUTORIAL.html">&larr; Back to the tutorial</a></p>
+
+<h2>Built With</h2>
+<ul>
+  <li><b>C# / .NET 10</b> &mdash; language and runtime</li>
+  <li><b>WinForms</b> &mdash; application shell and UI</li>
+  <li><b><a href="https://opentk.net/">OpenTK</a></b> &mdash; OpenGL bindings and the GL viewport control</li>
+</ul>
+
+<h2>Formats</h2>
+<p>Every file format this editor reads was implemented from scratch in this project:</p>
+<ul>
+  <li><b>Yaz0</b> &mdash; compression</li>
+  <li><b>SARC</b> &mdash; archive container</li>
+  <li><b>BYML v2</b> &mdash; level / object data</li>
+  <li><b>BFRES v9</b> &mdash; models, skeletons, and skeletal animation (FSKA)</li>
+  <li><b>BNTX</b> &mdash; textures (BC1 / BC3 / BC4, Tegra block-linear deswizzle)</li>
+</ul>
+
+<h2>References &amp; Acknowledgements</h2>
+<ul>
+  <li><b><a href="https://github.com/KillzXGaming/Switch-Toolbox">Switch-Toolbox</a></b> (KillzXGaming) &mdash;
+      its open documentation of the BFRES/BNTX formats and material layout was an invaluable reference while
+      reverse-engineering these files. No code was copied.</li>
+  <li><b><a href="https://github.com/jupahe64/Spotlight">Spotlight</a></b> (jupahe64) &mdash; the original
+      SM3DW editor and prior art that showed what a community editor can be. No code was copied.</li>
+  <li>The Switch homebrew and emulation communities, whose documentation made understanding these formats possible.</li>
+</ul>
+
+<h2>Legal</h2>
+<p>
+  CATSEYE is an unofficial, fan-made tool. It is <b>not affiliated with, endorsed by, or associated with
+  Nintendo</b>. It contains <b>no</b> Nintendo game data, assets, code, or keys. It only reads files that the
+  user has legally dumped from their own copy of the game. Super Mario 3D World + Bowser's Fury and all related
+  names and assets are trademarks of Nintendo.
+</p>
+
+<p><a href="TUTORIAL.html">&larr; Back to the tutorial</a></p>
+
+</body>
+</html>

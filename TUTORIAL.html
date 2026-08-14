@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CATSEYE — SM3DW Level Editor — Tutorial</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      max-width: 50rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem;
+      background: #14161b; color: #e6e8ee;
+      font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    h1 { font-size: 2.5rem; letter-spacing: .08em; margin: 0 0 .15rem; }
+    h1 + p { color: #9aa0ac; margin-top: 0; }
+    h2 { margin-top: 2.5rem; padding-bottom: .3rem; border-bottom: 1px solid #2b2f39; color: #f6b73a; }
+    h3 { margin-top: 1.6rem; }
+    a { color: #f6b73a; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { background: #21252e; color: #ffd98a; padding: 2px 6px; border-radius: 4px;
+           font: .9em "Consolas", ui-monospace, monospace; }
+    hr { border: none; border-top: 1px solid #2b2f39; margin: 2.25rem 0; }
+    nav { color: #9aa0ac; font-size: .95rem; line-height: 2; }
+    blockquote { margin: 0; padding: .9rem 1.15rem; background: #1b1e25;
+                 border-left: 3px solid #f6b73a; border-radius: 0 6px 6px 0; color: #cdd2db; }
+    ul, ol { padding-left: 1.4rem; }
+    li { margin: .3rem 0; }
+    table { border-collapse: collapse; margin: .5rem 0 1rem; width: 100%; }
+    th, td { border: 1px solid #2b2f39; padding: 7px 12px; text-align: left; }
+    th { background: #1b1e25; color: #f6b73a; font-weight: 600; }
+    td:first-child { color: #ffd98a; font-family: "Consolas", ui-monospace, monospace; }
+    b { color: #f2f4f8; }
+  </style>
+</head>
+<body>
+
+<h1>CATSEYE</h1>
+<p><b>A from-scratch level editor for Super Mario 3D World + Bowser's Fury (Switch).</b></p>
+
+<nav>
+  <a href="#need">What You Need</a> &middot;
+  <a href="#dump">Get the Game Into Eden</a> &middot;
+  <a href="#romfs">Extract the RomFS</a> &middot;
+  <a href="#launch">First Launch</a> &middot;
+  <a href="#use">Using the Editor</a> &middot;
+  <a href="#controls">Controls</a> &middot;
+  <a href="#ingame">Getting Edits Into the Game</a> &middot;
+  <a href="CREDITS.html">Credits</a>
+</nav>
+
+<hr>
+
+<blockquote>
+  <b>You must own the game.</b> This editor ships <b>no</b> Nintendo data. It only reads files
+  <b>you</b> have legally dumped from your own copy of Super Mario 3D World + Bowser's Fury. This guide
+  does not cover obtaining or downloading NSP/XCI/ROM files &mdash; do not ask. Don't share game files,
+  keys, or dumps. Not affiliated with or endorsed by Nintendo.
+</blockquote>
+
+<h2 id="need">What You Need</h2>
+<ul>
+  <li>Your own copy of Super Mario 3D World + Bowser's Fury</li>
+  <li>A way to dump your game to NSP/XCI (requires a homebrewed Switch &mdash; see
+      <a href="https://switch.hacks.guide/">switch.hacks.guide</a>)</li>
+  <li>The <a href="https://github.com/eden-emulator/Releases/releases">Eden emulator</a> on your PC (for extracting the RomFS and testing edits)</li>
+  <li>The <a href="https://dotnet.microsoft.com/download">.NET 10 Runtime</a> on your PC</li>
+  <li>A GPU that supports <b>OpenGL 3.3</b> or newer</li>
+</ul>
+
+<h2 id="dump">Step 1 &mdash; Get the Game Into Eden</h2>
+<ol>
+  <li>Dump your cartridge or digital copy to NSP/XCI. (This tutorial does not cover dumping.)</li>
+  <li>Install the dumped NSP/XCI in Eden.</li>
+  <li>Verify the game boots and runs correctly.</li>
+</ol>
+
+<h2 id="romfs">Step 2 &mdash; Extract the RomFS in Eden</h2>
+<ol>
+  <li>Open Eden and find <b>Super Mario 3D World + Bowser's Fury</b> in your game list.</li>
+  <li>Right-click the game and choose <b>Extract Data &gt; RomFS</b>.</li>
+  <li>Pick an output folder. Extraction takes a minute or two.</li>
+  <li>When it finishes, open that folder. Inside is a <code>romfs</code> folder with many subfolders.
+      You need two of them:
+    <ul>
+      <li><code>StageData</code> &mdash; all the level files (<code>.szs</code>)</li>
+      <li><code>ObjectData</code> &mdash; all the models and textures (<code>.szs</code>)</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="launch">Step 3 &mdash; First Launch</h2>
+<ol>
+  <li>Run <code>Sm3dwEditor.exe</code> (or, from source with the .NET 10 SDK, run <code>dotnet run</code>).</li>
+  <li>On first launch a dialog asks for two folders.</li>
+  <li>Point the first at your <code>StageData</code> folder.</li>
+  <li>Point the second at your <code>ObjectData</code> folder. (The editor usually guesses this one for you if it sits next to StageData.)</li>
+  <li>These paths are saved and reused every launch &mdash; you only do this once.</li>
+  <li>To change them later: <b>File &gt; Change RomFS folders&hellip;</b></li>
+</ol>
+
+<h2 id="use">Step 4 &mdash; Using the Editor</h2>
+<ol>
+  <li>The editor opens the World 1 course-select map by default.</li>
+  <li>To open a level, use <b>Levels &gt; Browse all levels&hellip;</b> or press <b>Ctrl+L</b>.
+      Levels are listed by their real in-game names (e.g. <i>Super Bell Hill</i>, <i>Koopa Troopa Cave</i>) &mdash;
+      type to filter.</li>
+  <li><b>Select</b> an object by clicking it in the 3D viewport, or by clicking its row in the <b>Objects</b> list.</li>
+  <li>The selected object shows a <b>move gizmo</b> (red/green/blue arrows). <b>Drag an arrow</b> to slide it along
+      that axis. Hold <b>Ctrl</b> while dragging to <b>snap</b> to a grid.</li>
+  <li>The <b>Properties</b> panel shows the object's Translate / Rotate / Scale. Edit the numbers directly for
+      precise changes; the gizmo and the numbers stay in sync.</li>
+  <li><b>Duplicate</b> clones the selected object; <b>Delete</b> removes it.</li>
+  <li>Press <b>Ctrl+S</b> or click <b>Save</b> when done. A <code>.szs.bak</code> backup is written automatically
+      before overwriting.</li>
+</ol>
+
+<h3>Options menu</h3>
+<ul>
+  <li><b>Textures</b> &mdash; show/hide textures (off shows flat shading, useful for checking geometry)</li>
+  <li><b>Show sky dome</b> &mdash; the giant background sphere is hidden by default; turn it on to see it</li>
+  <li><b>Play animations</b> &mdash; pause/resume the character idle animations</li>
+  <li><b>Backface culling</b> &mdash; turn off to render double-sided</li>
+  <li><b>Wireframe</b> (<b>F</b>) &mdash; toggle wireframe view</li>
+</ul>
+
+<h2 id="controls">Controls</h2>
+
+<h3>Camera &amp; movement</h3>
+<table>
+  <tr><th>Input</th><th>Action</th></tr>
+  <tr><td>Left-drag</td><td>Orbit the camera</td></tr>
+  <tr><td>Right-drag</td><td>Pan the camera</td></tr>
+  <tr><td>Scroll wheel</td><td>Zoom in / out</td></tr>
+  <tr><td>W / S</td><td>Fly forward / back</td></tr>
+  <tr><td>A / D</td><td>Strafe left / right</td></tr>
+  <tr><td>E / Space</td><td>Fly up</td></tr>
+  <tr><td>Q / Shift</td><td>Fly down</td></tr>
+</table>
+<p><i>Tip: click the viewport once to give it keyboard focus before using WASD.</i></p>
+
+<h3>Editing</h3>
+<table>
+  <tr><th>Input</th><th>Action</th></tr>
+  <tr><td>Left-click object</td><td>Select it</td></tr>
+  <tr><td>Drag gizmo arrow</td><td>Move object along that axis</td></tr>
+  <tr><td>Ctrl + drag gizmo</td><td>Move with grid snapping</td></tr>
+</table>
+
+<h3>Keyboard shortcuts</h3>
+<table>
+  <tr><th>Key</th><th>Action</th></tr>
+  <tr><td>Ctrl+O</td><td>Open a level file</td></tr>
+  <tr><td>Ctrl+S</td><td>Save</td></tr>
+  <tr><td>Ctrl+L</td><td>Browse all levels</td></tr>
+  <tr><td>F</td><td>Toggle wireframe</td></tr>
+</table>
+
+<h2 id="ingame">Step 5 &mdash; Getting Your Edits Into the Game</h2>
+<ol>
+  <li>Eden supports a mod layer that sits on top of the RomFS. Find Eden's mod folder for this title. The path looks like:<br>
+    <code>Eden\user\load\010028600EBDA000\romfs\StageData\</code><br>
+    (<code>010028600EBDA000</code> is the title ID for SM3DW + Bowser's Fury.)
+  </li>
+  <li>Copy your edited <code>.szs</code> file into that <code>StageData</code> folder.</li>
+  <li>Launch the game through Eden. Your changes will be active.</li>
+  <li>To revert, delete the file from the mod folder. Your original RomFS is untouched.</li>
+</ol>
+
+<hr>
+
+<p><b>Note:</b> Only edit files from a game you own. This editor includes no game data of any kind.</p>
+<p><a href="CREDITS.html">Credits &amp; acknowledgements &rarr;</a></p>
+
+</body>
+</html>
